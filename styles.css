@@ -1362,4 +1362,32 @@ input[type="range"] {
   .chord-pad {
     min-height: 78px;
   }
+
+  .performance-toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0 -4px;
+    padding: 0 4px 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .performance-toolbar .performance-field {
+    flex: 0 0 auto;
+    min-height: 30px;
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .performance-toolbar .performance-field span {
+    white-space: nowrap;
+    font-size: 0.75rem;
+  }
+
+  .performance-toolbar .performance-field select {
+    font-size: 0.8rem;
+  }
 }
