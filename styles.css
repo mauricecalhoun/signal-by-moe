@@ -224,6 +224,22 @@ h1 {
   font-size: 1.5rem;
 }
 
+.performance-close-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .panel-note {
   text-align: right;
   line-height: 1.45;
@@ -1328,6 +1344,36 @@ input[type="range"] {
 
   .keyboard-dock {
     width: min(1460px, calc(100% - 20px));
+    top: auto;
+    max-height: min(86dvh, calc(100dvh - 16px));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #performance-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 2px;
+  }
+
+  #performance-legend {
+    display: none;
+  }
+
+  #midi-status {
+    display: none;
+  }
+
+  .midi-row,
+  #midi-status-secondary {
+    display: none;
+  }
+
+  .performance-close-button {
+    display: inline-flex;
+    margin-left: auto;
   }
 
   .hero-copy,
@@ -1339,6 +1385,27 @@ input[type="range"] {
 
   .control-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .module-card-master-row,
+  .module-card-output-row {
+    grid-column: auto;
+    order: initial;
+  }
+
+  .module-card-master-row .control-grid.one-up {
+    grid-template-columns: 1fr;
+  }
+
+  .module-card-output-row .module-visual-tall canvas {
+    height: 104px;
+  }
+
+  .master-eq-readout {
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
   }
 
   .oscillator-grid {

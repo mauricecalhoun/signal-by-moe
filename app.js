@@ -525,6 +525,7 @@ const els = {
   midiStatusSecondary: document.getElementById("midi-status-secondary"),
   wavRecordToggle: document.getElementById("wav-record-toggle"),
   wavRecordStatus: document.getElementById("wav-record-status"),
+  performanceClose: document.getElementById("performance-close"),
   performanceToggle: document.getElementById("performance-toggle"),
   performanceToggleSecondary: document.getElementById("performance-toggle-secondary"),
   performanceBody: document.getElementById("performance-body"),
@@ -1795,7 +1796,7 @@ function renderModuleSection(container, items, defs, basePath, extraMeta, visual
 function renderFxSection() {
   els.fxSection.innerHTML = "";
 
-  moduleDefs.fx.forEach((def) => {
+  const createFxCard = (def) => {
     const card = document.createElement("article");
     card.className = "module-card";
     if (def.key === "master") {
@@ -1815,8 +1816,8 @@ function renderFxSection() {
     grid.className = "control-grid one-up";
     grid.appendChild(createControl(`fx.${def.key}`, def, state.fx[def.key], {showLabel: false}));
     card.appendChild(grid);
-    els.fxSection.appendChild(card);
-  });
+    return card;
+  };
 
   const analyzerCard = document.createElement("article");
   analyzerCard.className = "module-card module-card-output-row";
@@ -1835,7 +1836,19 @@ function renderFxSection() {
   analyzerReadout.className = "shape-hint master-eq-readout";
   analyzerReadout.id = "master-eq-readout";
   analyzerCard.appendChild(analyzerReadout);
+
+  const masterDef = moduleDefs.fx.find((def) => def.key === "master");
+  if (masterDef) {
+    els.fxSection.appendChild(createFxCard(masterDef));
+  }
   els.fxSection.appendChild(analyzerCard);
+
+  moduleDefs.fx
+    .filter((def) => def.key !== "master")
+    .forEach((def) => {
+      els.fxSection.appendChild(createFxCard(def));
+    });
+
   updateMasterEqReadout();
 }
 
@@ -3793,6 +3806,13 @@ function bindControls() {
       dock.classList.toggle("is-collapsed");
       syncPerformanceToggle();
     });
+  });
+
+  els.performanceClose?.addEventListener("click", () => {
+    const dock = els.performanceBody?.closest(".keyboard-dock");
+    if (!dock) return;
+    dock.classList.add("is-collapsed");
+    syncPerformanceToggle();
   });
 
   els.savePatch.addEventListener("click", () => {
